@@ -40,5 +40,7 @@ F.addEventListener("submit", async (e) => {
   } catch (x) { fail(ERR[x.code] || "That didn't save. Check your connection and try again."); }
   $("go").disabled = false; $("go").textContent = "Save my spot";
 });
+// The button starts off: without this script the browser would put the answers in the page address.
+$("go").disabled = false;
 $("copy").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("link").value); $("copy").textContent = "Copied"; } catch { $("link").select(); $("copy").textContent = "Press Ctrl+C to copy"; } });
 }
