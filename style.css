@@ -12,7 +12,7 @@ header,footer{display:flex;justify-content:space-between;align-items:center;gap:
 #duo{width:100%;max-height:min(72vh,620px);overflow:visible}
 .flame{transform-box:fill-box;transform-origin:50% 100%;animation:fl 2.6s ease-in-out infinite}.fb,.gb,.yay{opacity:0}.fb{transform:scale(0)}
 .a,.b{transform-box:fill-box;transform-origin:50% 100%;transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
-.lit .fb{opacity:1;transition:opacity .2s}.lit .gb,.lit .yay{opacity:1;transition:opacity .6s}.lit .meh{opacity:0}.lit .a{transform:rotate(3.5deg)}.lit .b{transform:rotate(-3.5deg)}
+.lit .fb{opacity:1;transform:none;transition:opacity .2s}.lit .gb,.lit .yay{opacity:1;transition:opacity .6s}.lit .meh{opacity:0}.lit .a{transform:rotate(3.5deg)}.lit .b{transform:rotate(-3.5deg)}
 #duo:not(.lit) .fb{animation:none}
 @keyframes fl{0%,100%{transform:scale(1) skewX(0)}30%{transform:scale(1.04,.95) skewX(3deg)}65%{transform:scale(.96,1.06) skewX(-3deg)}}
 .how{background:var(--wax);color:var(--deep);padding-block:64px}.how ol{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px}.how li{border-top:3px solid var(--rose);padding-top:16px}
