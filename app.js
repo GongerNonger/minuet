@@ -42,6 +42,7 @@ F.addEventListener("submit", async (e) => {
     F.hidden = true; $("done").hidden = false; $("done").focus({ preventScroll: true }); $("duo").classList.add("lit");
   } catch (x) { wrong = x; }
   $("go").disabled = false; $("go").textContent = "Save my spot";
+  if (wrong && window.turnstile) window.turnstile.reset();   // each bot-check pass works once
   if (wrong) { const el = { email: $("email"), age: $("age"), under18: $("age") }[wrong.code]; fail(ERR[wrong.code] || "We couldn't tell if that saved. Check your connection and try again. Sending it twice is fine.", el); if (!el) $("go").focus(); }
 });
 // The button starts off: without this script the browser would put the answers in the page address.
