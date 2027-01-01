@@ -18,7 +18,8 @@ else if (token("leave")) ask("Remove your details from the waitlist?", "Remove m
 
 if (C.turnstile) { const d = document.createElement("div"); d.className = "cf cf-turnstile"; d.dataset.sitekey = C.turnstile; $("err").before(d); const s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js"; s.async = true; document.head.append(s); }
 const F = $("f"), ERR = { email: "Check your email address.", age: "Enter your age as a number.", under18: "Minuet is only for people 18 and older.", busy: "Lots of signups right now. Try again in a little while.", bot: "The bot check didn't pass. Reload the page and try again.", server: "That didn't save, and it's a fault on our side. Try again in a few minutes.", fields: "Fill in every question first." };
-const fail = (t, el) => { $("err").textContent = t; if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } };
+// The message sits under the question it is about (on a phone the button can be far below), otherwise above the button.
+const fail = (t, el) => { const box = el && (el.closest("fieldset") || el.closest("label:not(.ok)")); if (box) box.append($("err")); else $("go").before($("err")); $("err").textContent = t; if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } };
 F.addEventListener("input", (e) => { e.target.removeAttribute("aria-invalid"); $("err").textContent = ""; });
 F.addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -31,15 +32,16 @@ F.addEventListener("submit", async (e) => {
   if (!d.get("area")) return fail("Choose where you live.", $("area"));
   if (!d.get("phone")) return fail("Choose your phone.", $("phone"));
   if (!$("consent").checked) return fail("Tick the box so we can email you.", $("consent"));
-  $("go").disabled = true; $("go").textContent = "Saving";
+  $("go").disabled = true; $("go").textContent = "Saving"; let wrong;
   try {
     const r = await post({ action: "join", email: d.get("email"), age, gender: d.get("gender"), seeking, area: d.get("area"), phone: d.get("phone"), consent: true, website: d.get("website"), ms: Date.now() - t0, variant: v, utm, ref, turnstile: d.get("cf-turnstile-response") || undefined });
     const base = location.origin + location.pathname;
     $("link").value = `${base}?ref=${r.code}&utm_source=friend`; $("leave").href = `${base}?leave=${r.manage}`;
     if (r.emailing) $("next").textContent = "Check your email and confirm your address to keep your spot. Then bring a friend.";
     F.hidden = true; $("done").hidden = false; $("done").focus({ preventScroll: true }); $("duo").classList.add("lit");
-  } catch (x) { fail(ERR[x.code] || "We couldn't tell if that saved. Check your connection and try again. Sending it twice is fine."); }
+  } catch (x) { wrong = x; }
   $("go").disabled = false; $("go").textContent = "Save my spot";
+  if (wrong) { const el = { email: $("email"), age: $("age"), under18: $("age") }[wrong.code]; fail(ERR[wrong.code] || "We couldn't tell if that saved. Check your connection and try again. Sending it twice is fine.", el); if (!el) $("go").focus(); }
 });
 // The button starts off: without this script the browser would put the answers in the page address.
 $("go").disabled = false;

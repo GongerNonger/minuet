@@ -23,7 +23,7 @@ form{display:grid;grid-template-columns:1fr 1fr;gap:18px}form label,fieldset leg
 input:not([type=checkbox]),select{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border:2px solid transparent;border-radius:12px;background:var(--wax);color:var(--deep);font:400 17px Figtree,system-ui,sans-serif;color-scheme:light}
 [aria-invalid=true]{border-color:var(--flame)!important}
 fieldset{grid-column:1/-1;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 24px}legend{padding:0}fieldset label,.ok{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400!important}
-input[type=checkbox]{color-scheme:light;width:24px;height:24px;flex:none;margin:0;accent-color:var(--flame)}.ok,#err,form .btn,.cf{grid-column:1/-1}form .btn{justify-self:start}#err{margin:0;color:var(--flame);font-weight:600}#err:empty{display:none}
+input[type=checkbox]{color-scheme:light;width:24px;height:24px;flex:none;margin:0;accent-color:var(--flame)}.ok,#err,form .btn,.cf{grid-column:1/-1}form .btn{justify-self:start}#err{margin:0;color:var(--flame);font-weight:600}#err:empty{display:none}label #err{margin-top:6px}fieldset #err{flex-basis:100%}
 .hp{position:absolute;left:-9999px}#done:focus{outline:0}#done label{display:block;margin:20px 0 14px}
 #msg{background:var(--flame);color:var(--deep);padding:14px max(5vw,20px);font-weight:600}#msg button{margin-left:12px}
 footer{background:var(--deep)}.doc{max-width:760px;margin:auto;padding:24px 20px 72px}.doc h2{font-size:26px;margin-top:34px}
