@@ -6,7 +6,7 @@ let v = q.get("v"); if (v !== "a" && v !== "b") v = store.get("v"); if (v !== "a
 if (v === "a") $("line").textContent = "For saints, sinners, and everyone in between.";
 const utm = {}; for (const k of ["source", "medium", "campaign", "content"]) { const x = q.get("utm_" + k); if (x) utm[k] = x.slice(0, 80); }
 const ref = q.get("ref") || undefined;
-const post = async (body) => { const r = await fetch(C.api, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(), { code: d.error }); return d; };
+const post = async (body) => { const r = await fetch(C.api, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); const d = await r.json().catch(() => null); if (!r.ok || !d || !d.ok) throw Object.assign(new Error(), { code: d && d.error }); return d; };
 const clean = () => history.replaceState(null, "", location.pathname);
 const say = (t) => { $("msg").textContent = t; $("msg").hidden = false; };
 const token = (k) => /^[0-9a-f]{48}$/.test(q.get(k) || "") ? q.get(k) : null;
@@ -16,7 +16,7 @@ if (token("confirm")) ask("One tap and you're set.", "Confirm my email", "confir
 else if (token("leave")) ask("Remove your details from the waitlist?", "Remove me", "leave", token("leave"), "Done. If that link matched a spot, the details are deleted.");
 
 if (C.turnstile) { const d = document.createElement("div"); d.className = "cf cf-turnstile"; d.dataset.sitekey = C.turnstile; $("err").before(d); const s = document.createElement("script"); s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js"; s.async = true; document.head.append(s); }
-const F = $("f"), ERR = { email: "Check your email address.", age: "Enter your age as a number.", under18: "Minuet is only for people 18 and older.", busy: "Lots of signups right now. Try again in a little while.", bot: "The bot check didn't pass. Reload the page and try again.", fields: "Fill in every question first." };
+const F = $("f"), ERR = { email: "Check your email address.", age: "Enter your age as a number.", under18: "Minuet is only for people 18 and older.", busy: "Lots of signups right now. Try again in a little while.", bot: "The bot check didn't pass. Reload the page and try again.", server: "That didn't save, and it's a fault on our side. Try again in a few minutes.", fields: "Fill in every question first." };
 const fail = (t, el) => { $("err").textContent = t; if (el) { el.setAttribute("aria-invalid", "true"); el.focus(); } };
 F.addEventListener("input", (e) => { e.target.removeAttribute("aria-invalid"); $("err").textContent = ""; });
 F.addEventListener("submit", async (e) => {
@@ -37,7 +37,7 @@ F.addEventListener("submit", async (e) => {
     $("link").value = `${base}?ref=${r.code}&utm_source=friend`; $("leave").href = `${base}?leave=${r.manage}`;
     if (r.emailing) $("next").textContent = "Check your email and confirm your address to keep your spot. Then bring a friend.";
     F.hidden = true; $("done").hidden = false; $("done").focus({ preventScroll: true }); $("duo").classList.add("lit");
-  } catch (x) { fail(ERR[x.code] || "That didn't save. Check your connection and try again."); }
+  } catch (x) { fail(ERR[x.code] || "We couldn't tell if that saved. Check your connection and try again. Sending it twice is fine."); }
   $("go").disabled = false; $("go").textContent = "Save my spot";
 });
 // The button starts off: without this script the browser would put the answers in the page address.
