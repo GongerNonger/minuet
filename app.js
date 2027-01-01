@@ -6,7 +6,8 @@ let v = q.get("v"); if (v !== "a" && v !== "b") v = store.get("v"); if (v !== "a
 if (v === "a") $("line").textContent = "For saints, sinners, and everyone in between.";
 const utm = {}; for (const k of ["source", "medium", "campaign", "content"]) { const x = q.get("utm_" + k); if (x) utm[k] = x.slice(0, 80); }
 const ref = q.get("ref") || undefined;
-const post = async (body) => { const r = await fetch(C.api, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); const d = await r.json().catch(() => null); if (!r.ok || !d || !d.ok) throw Object.assign(new Error(), { code: d && d.error }); return d; };
+// Gives up after 30 seconds, so the button never stays on "Saving" for good.
+const post = async (body) => { const stop = new AbortController(), late = setTimeout(() => stop.abort(), 30000); let r, d; try { r = await fetch(C.api, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: stop.signal }); d = await r.json().catch(() => null); } finally { clearTimeout(late); } if (!r.ok || !d || !d.ok) throw Object.assign(new Error(), { code: d && d.error }); return d; };
 const clean = () => history.replaceState(null, "", location.pathname);
 const say = (t) => { $("msg").textContent = t; $("msg").hidden = false; };
 const token = (k) => /^[0-9a-f]{48}$/.test(q.get(k) || "") ? q.get(k) : null;
